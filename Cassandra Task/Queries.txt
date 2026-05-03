@@ -1,0 +1,39 @@
+===========================================
+Cassandra Task - Part 2 (Using cqlsh)
+
+docker exec -it cassandra-db cqlsh
+===========================================
+----------------------------------------
+1) Use Keyspace
+----------------------------------------
+
+USE university;
+
+
+----------------------------------------
+2) Select Rows in Descending Order
+----------------------------------------
+
+SELECT * FROM students
+WHERE department_id = 1
+ORDER BY student_id DESC;
+
+----------------------------------------
+3) Create Materialized View
+----------------------------------------
+
+CREATE MATERIALIZED VIEW students_by_name AS
+SELECT department_id, student_id, name, age
+FROM students
+WHERE name IS NOT NULL AND department_id IS NOT NULL AND student_id IS NOT NULL
+PRIMARY KEY (name, department_id, student_id);
+
+----------------------------------------
+4) Query from Materialized View
+----------------------------------------
+
+SELECT * FROM students_by_name
+WHERE name = 'Ali';
+
+Explanation:
+This query retrieves data from the materialized view using the name attribute.

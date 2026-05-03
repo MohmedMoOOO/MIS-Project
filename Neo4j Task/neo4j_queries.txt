@@ -1,0 +1,83 @@
+==============================
+Neo4j Queries - NoSQL Project
+==============================
+
+1) CREATE (Create a new node)
+--------------------------------
+This query creates a new Person node.
+
+CREATE (p:Person {name:'Test User', age:25});
+
+
+2) DELETE RELATIONSHIP
+--------------------------------
+This query deletes a relationship between Keanu Reeves and The Matrix.
+
+MATCH (:Person {name: 'Keanu Reeves'})-[r:ACTED_IN]->(:Movie {title: 'The Matrix'})
+DELETE r;
+
+
+3) DELETE PROPERTY
+--------------------------------
+This query removes the 'born' property from a Person node.
+
+MATCH (p:Person {name: 'Keanu Reeves'})
+REMOVE p.born;
+
+
+4) DELETE NODE
+--------------------------------
+This query deletes a node and all its relationships.
+
+MATCH (p:Person {name: 'Carrie-Anne Moss'})
+DETACH DELETE p;
+
+
+5) UPDATE NODE
+--------------------------------
+This query adds or updates a property in a Person node.
+
+MATCH (p:Person {name: 'Keanu Reeves'})
+SET p.nationality = 'Canadian';
+
+
+6) UPDATE MOVIE
+--------------------------------
+This query updates a property in a Movie node.
+
+MATCH (m:Movie {title: 'The Matrix'})
+SET m.rating = 9.0;
+
+
+7) UPDATE RELATIONSHIP
+--------------------------------
+This query updates properties in relationships between nodes.
+
+MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)
+SET r.roles = ['Actor'];
+
+
+8) FIND NODES
+--------------------------------
+This query finds Person nodes based on a condition.
+
+MATCH (p:Person)
+WHERE p.name STARTS WITH 'K'
+RETURN p.name;
+
+
+9) FIND RELATIONSHIPS
+--------------------------------
+This query retrieves relationships between Person and Movie nodes.
+
+MATCH (p:Person)-[r:ACTED_IN]->(m:Movie)
+RETURN p.name, m.title, r.roles;
+
+
+10) TEST QUERY
+--------------------------------
+This query retrieves a sample of nodes from the database.
+
+MATCH (n)
+RETURN n
+LIMIT 10;
